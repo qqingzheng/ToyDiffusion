@@ -12,5 +12,5 @@ class FlowModel:
         t = t.view(-1, 1)
         return (1 - t / self.T) * x + (t / self.T) * noise
 
-    def backward(self, x, t, pred_v):
+    def backward(self, x, t, pred_v, sample: bool = False):
         return x - (1 / self.T) * pred_v
